@@ -8,8 +8,15 @@ on:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
     steps:
+      - id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.GRAYBOT_APP_CLIENT_ID }}
+
       - uses: googleapis/release-please-action@v5
         with:
-          token: ${{ secrets.GRAYCORE_GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           target-branch: main
