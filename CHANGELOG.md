@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.1](https://github.com/graycoreio/github-actions/compare/v3.0.0...v3.0.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **angular-universal-vercel:** upload the deployment as a single tarball ([#46](https://github.com/graycoreio/github-actions/issues/46)) ([9e7b256](https://github.com/graycoreio/github-actions/commit/9e7b25674f19d91aba03df8e576a8db00da5da2e))
+
 ## [3.0.0](https://github.com/graycoreio/github-actions/compare/v2.7.0...v3.0.0) (2026-11-23)
 
 
