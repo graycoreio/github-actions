@@ -64,5 +64,9 @@ else
     echo "Deploy to Vercel"
 fi
 
+# Upload a single tarball instead of one request per file. Prerendered sites
+# have thousands of files and otherwise exhaust Vercel's daily file upload limit.
+DEPLOY_FLAGS+=(--archive=tgz)
+
 DEPLOY_URL=$(VERCEL_ORG_ID=$INPUT_VERCEL_ORG VERCEL_PROJECT_ID=$INPUT_VERCEL_PROJECT_ID npx vercel deploy "${DEPLOY_FLAGS[@]}" --token=$INPUT_VERCEL_TOKEN --no-wait)
 echo "url=$DEPLOY_URL" >> $GITHUB_OUTPUT
